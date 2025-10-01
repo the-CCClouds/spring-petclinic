@@ -1,14 +1,18 @@
-# Spring PetClinic Sample Application [![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml)[![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml)
+# Spring PetClinic 示例应用 [![构建状态](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml)[![构建状态](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml)
 
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/spring-projects/spring-petclinic) [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=7517918)
+> 本项目基于 [spring-petclinic](https://github.com/spring-projects/spring-petclinic) 搬运，遵循其开源协议（Apache-2.0）。
 
-## Understanding the Spring Petclinic application with a few diagrams
+> 一个经典示例应用，展现了Spring Boot的基础用法。文档和示例齐全，是Spring官方示范系列的一部分。非常适合拿来做模板或快速启动项目
 
-[See the presentation here](https://speakerdeck.com/michaelisvy/spring-petclinic-sample-application)
+[![在 Gitpod 中打开](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/spring-projects/spring-petclinic) [![在 GitHub Codespaces 中打开](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=7517918)
 
-## Run Petclinic locally
+## 通过一些图表理解 Spring Petclinic 应用
 
-Spring Petclinic is a [Spring Boot](https://spring.io/guides/gs/spring-boot) application built using [Maven](https://spring.io/guides/gs/maven/) or [Gradle](https://spring.io/guides/gs/gradle/). You can build a jar file and run it from the command line (it should work just as well with Java 17 or newer):
+[查看演示文稿](https://speakerdeck.com/michaelisvy/spring-petclinic-sample-application)
+
+## 本地运行 Petclinic
+
+Spring Petclinic 是一个使用 [Spring Boot](https://spring.io/guides/gs/spring-boot) 构建的应用，支持 [Maven](https://spring.io/guides/gs/maven/) 或 [Gradle](https://spring.io/guides/gs/gradle/)。你可以打包成 jar 文件并在命令行中运行（适用于 Java 17 及以上版本）：
 
 ```bash
 git clone https://github.com/spring-projects/spring-petclinic.git
@@ -17,149 +21,152 @@ cd spring-petclinic
 java -jar target/*.jar
 ```
 
-(On Windows, or if your shell doesn't expand the glob, you might need to specify the JAR file name explicitly on the command line at the end there.)
+（在 Windows 上，或者如果你的 shell 无法展开通配符，你可能需要在命令末尾显式指定 JAR 文件名。）
 
-You can then access the Petclinic at <http://localhost:8080/>.
+然后你可以在 <http://localhost:8080/> 访问 Petclinic。
 
 <img width="1042" alt="petclinic-screenshot" src="https://cloud.githubusercontent.com/assets/838318/19727082/2aee6d6c-9b8e-11e6-81fe-e889a5ddfded.png">
 
-Or you can run it from Maven directly using the Spring Boot Maven plugin. If you do this, it will pick up changes that you make in the project immediately (changes to Java source files require a compile as well - most people use an IDE for this):
+你也可以直接通过 Maven 使用 Spring Boot 插件运行。这样的话，你在项目中所做的更改会立即生效（Java 源文件的更改仍需编译，大多数人会使用 IDE 完成这一点）：
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-> NOTE: If you prefer to use Gradle, you can build the app using `./gradlew build` and look for the jar file in `build/libs`.
+> 注意：如果你更喜欢使用 Gradle，可以通过 `./gradlew build` 构建应用，JAR 文件会生成在 `build/libs` 目录下。
 
-## Building a Container
 
-There is no `Dockerfile` in this project. You can build a container image (if you have a docker daemon) using the Spring Boot build plugin:
+## 构建容器
+
+本项目没有提供 `Dockerfile`。你可以使用 Spring Boot 的构建插件生成容器镜像（需要本地有 docker daemon）：
 
 ```bash
 ./mvnw spring-boot:build-image
 ```
 
-## In case you find a bug/suggested improvement for Spring Petclinic
+## 如果你发现了 bug 或有改进建议
 
-Our issue tracker is available [here](https://github.com/spring-projects/spring-petclinic/issues).
+我们的 issue 跟踪器在 [这里](https://github.com/spring-projects/spring-petclinic/issues)。
 
-## Database configuration
+## 数据库配置
 
-In its default configuration, Petclinic uses an in-memory database (H2) which
-gets populated at startup with data. The h2 console is exposed at `http://localhost:8080/h2-console`,
-and it is possible to inspect the content of the database using the `jdbc:h2:mem:<uuid>` URL. The UUID is printed at startup to the console.
+默认情况下，Petclinic 使用内存数据库（H2），启动时会自动填充数据。H2 控制台可以通过 `http://localhost:8080/h2-console` 访问，你可以通过 `jdbc:h2:mem:<uuid>` URL 检查数据库内容（UUID 会在启动时打印到控制台）。
 
-A similar setup is provided for MySQL and PostgreSQL if a persistent database configuration is needed. Note that whenever the database type changes, the app needs to run with a different profile: `spring.profiles.active=mysql` for MySQL or `spring.profiles.active=postgres` for PostgreSQL. See the [Spring Boot documentation](https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html#howto.properties-and-configuration.set-active-spring-profiles) for more detail on how to set the active profile.
+如果需要持久化数据库配置，项目也提供了 MySQL 和 PostgreSQL 的配置。注意：切换数据库类型时，应用需要使用不同的配置文件：  
+- MySQL: `spring.profiles.active=mysql`  
+- PostgreSQL: `spring.profiles.active=postgres`
 
-You can start MySQL or PostgreSQL locally with whatever installer works for your OS or use docker:
+具体参考 [Spring Boot 文档](https://docs.spring.io/spring-boot/how-to/properties-and-configuration.html#howto.properties-and-configuration.set-active-spring-profiles)。
+
+你可以在本地安装 MySQL 或 PostgreSQL，或者使用 Docker 启动：
 
 ```bash
 docker run -e MYSQL_USER=petclinic -e MYSQL_PASSWORD=petclinic -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=petclinic -p 3306:3306 mysql:9.2
 ```
 
-or
+或
 
 ```bash
 docker run -e POSTGRES_USER=petclinic -e POSTGRES_PASSWORD=petclinic -e POSTGRES_DB=petclinic -p 5432:5432 postgres:17.5
 ```
 
-Further documentation is provided for [MySQL](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/resources/db/mysql/petclinic_db_setup_mysql.txt)
-and [PostgreSQL](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/resources/db/postgres/petclinic_db_setup_postgres.txt).
+更多文档：  
+- [MySQL 配置](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/resources/db/mysql/petclinic_db_setup_mysql.txt)  
+- [PostgreSQL 配置](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/resources/db/postgres/petclinic_db_setup_postgres.txt)
 
-Instead of vanilla `docker` you can also use the provided `docker-compose.yml` file to start the database containers. Each one has a service named after the Spring profile:
+除了使用 `docker`，你还可以使用 `docker-compose.yml` 启动数据库容器。每个服务都和 Spring 配置文件对应：
 
 ```bash
 docker compose up mysql
 ```
 
-or
+或
 
 ```bash
 docker compose up postgres
 ```
 
-## Test Applications
+## 测试应用
 
-At development time we recommend you use the test applications set up as `main()` methods in `PetClinicIntegrationTests` (using the default H2 database and also adding Spring Boot Devtools), `MySqlTestApplication` and `PostgresIntegrationTests`. These are set up so that you can run the apps in your IDE to get fast feedback and also run the same classes as integration tests against the respective database. The MySql integration tests use Testcontainers to start the database in a Docker container, and the Postgres tests use Docker Compose to do the same thing.
+开发时推荐使用在 `PetClinicIntegrationTests` 中设置的 `main()` 方法（默认使用 H2 数据库并集成 Spring Boot Devtools）、`MySqlTestApplication` 和 `PostgresIntegrationTests`。这些配置可以让你在 IDE 中直接运行应用以快速反馈，同时也能作为集成测试运行。  
+MySQL 测试使用 Testcontainers 启动数据库容器，Postgres 测试使用 Docker Compose。
 
-## Compiling the CSS
+## 编译 CSS
 
-There is a `petclinic.css` in `src/main/resources/static/resources/css`. It was generated from the `petclinic.scss` source, combined with the [Bootstrap](https://getbootstrap.com/) library. If you make changes to the `scss`, or upgrade Bootstrap, you will need to re-compile the CSS resources using the Maven profile "css", i.e. `./mvnw package -P css`. There is no build profile for Gradle to compile the CSS.
+`src/main/resources/static/resources/css` 中有一个 `petclinic.css` 文件，它是从 `petclinic.scss` 源文件结合 [Bootstrap](https://getbootstrap.com/) 生成的。如果你修改了 `scss` 文件或升级了 Bootstrap，需要使用 Maven 的 `css` 配置文件重新编译资源：
 
-## Working with Petclinic in your IDE
+```bash
+./mvnw package -P css
+```
 
-### Prerequisites
+## 在 IDE 中使用 Petclinic
 
-The following items should be installed in your system:
+### 前提条件
 
-- Java 17 or newer (full JDK, not a JRE)
-- [Git command line tool](https://help.github.com/articles/set-up-git)
-- Your preferred IDE
-  - Eclipse with the m2e plugin. Note: when m2e is available, there is an m2 icon in `Help -> About` dialog. If m2e is
-  not there, follow the install process [here](https://www.eclipse.org/m2e/)
+你需要在系统中安装以下工具：
+
+- Java 17 或以上（完整 JDK，而不是 JRE）
+- [Git 命令行工具](https://help.github.com/articles/set-up-git)
+- 你喜欢的 IDE，例如：
+  - Eclipse（需要 m2e 插件，检查 `Help -> About` 中是否有 m2 图标）
   - [Spring Tools Suite](https://spring.io/tools) (STS)
   - [IntelliJ IDEA](https://www.jetbrains.com/idea/)
   - [VS Code](https://code.visualstudio.com)
 
-### Steps
+### 步骤
 
-1. On the command line run:
+1. 命令行运行：
 
     ```bash
     git clone https://github.com/spring-projects/spring-petclinic.git
     ```
 
-1. Inside Eclipse or STS:
+2. 在 Eclipse 或 STS 中：
 
-    Open the project via `File -> Import -> Maven -> Existing Maven project`, then select the root directory of the cloned repo.
+    - 打开 `File -> Import -> Maven -> Existing Maven project`，选择克隆的项目根目录。  
+    - 使用命令行 `./mvnw generate-resources` 或 Eclipse 的 `Run As -> Maven install` 生成 CSS。  
+    - 右键运行主类 `Run As -> Java Application`。
 
-    Then either build on the command line `./mvnw generate-resources` or use the Eclipse launcher (right-click on project and `Run As -> Maven install`) to generate the CSS. Run the application's main method by right-clicking on it and choosing `Run As -> Java Application`.
+3. 在 IntelliJ IDEA 中：
 
-1. Inside IntelliJ IDEA:
+    - `File -> Open`，选择 `pom.xml` 并点击打开。  
+    - CSS 文件会在 Maven 构建时生成，可以在命令行运行 `./mvnw generate-resources`，或在 IDEA 中右键项目 `Maven -> Generate sources and Update Folders`。  
+    - 如果你使用的是较新的 Ultimate 版本，会自动生成 `PetClinicApplication` 运行配置。否则，右键 `PetClinicApplication` 主类并运行。
 
-    In the main menu, choose `File -> Open` and select the Petclinic [pom.xml](pom.xml). Click on the `Open` button.
+4. 访问应用：
 
-    - CSS files are generated from the Maven build. You can build them on the command line `./mvnw generate-resources` or right-click on the `spring-petclinic` project then `Maven -> Generates sources and Update Folders`.
+    打开浏览器，进入 [http://localhost:8080](http://localhost:8080)。
 
-    - A run configuration named `PetClinicApplication` should have been created for you if you're using a recent Ultimate version. Otherwise, run the application by right-clicking on the `PetClinicApplication` main class and choosing `Run 'PetClinicApplication'`.
+## 想查找特定内容？
 
-1. Navigate to the Petclinic
+| Spring Boot 配置项 | 类或 Java 配置文件 |
+|--------------------|-------------------|
+| 主类 | [PetClinicApplication](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java) |
+| 配置文件 | [application.properties](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/resources) |
+| 缓存 | [CacheConfiguration](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java) |
 
-    Visit [http://localhost:8080](http://localhost:8080) in your browser.
+## 有趣的分支与 fork
 
-## Looking for something in particular?
+Spring Petclinic 的 "main" 分支位于 [spring-projects](https://github.com/spring-projects/spring-petclinic)，是基于 Spring Boot 和 Thymeleaf 的“官方实现”。  
+在 [spring-petclinic](https://github.com/spring-petclinic) 组织下有很多不同技术栈的 fork，如果你想用其他技术栈实现 PetClinic，可以加入社区讨论。
 
-|Spring Boot Configuration | Class or Java property files  |
-|--------------------------|---|
-|The Main Class | [PetClinicApplication](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java) |
-|Properties Files | [application.properties](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/resources) |
-|Caching | [CacheConfiguration](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java) |
+## 与其他开源项目的互动
 
-## Interesting Spring Petclinic branches and forks
+开发 Spring Petclinic 的过程中，我们有机会与许多开源项目直接交流，发现并提交了很多 bug 与改进建议（涉及 Spring、Spring Data、Bean Validation 甚至 Eclipse）。很多问题都在几天内得到修复或实现。以下是一些例子：
 
-The Spring Petclinic "main" branch in the [spring-projects](https://github.com/spring-projects/spring-petclinic)
-GitHub org is the "canonical" implementation based on Spring Boot and Thymeleaf. There are
-[quite a few forks](https://spring-petclinic.github.io/docs/forks.html) in the GitHub org
-[spring-petclinic](https://github.com/spring-petclinic). If you are interested in using a different technology stack to implement the Pet Clinic, please join the community there.
-
-## Interaction with other open-source projects
-
-One of the best parts about working on the Spring Petclinic application is that we have the opportunity to work in direct contact with many Open Source projects. We found bugs/suggested improvements on various topics such as Spring, Spring Data, Bean Validation and even Eclipse! In many cases, they've been fixed/implemented in just a few days.
-Here is a list of them:
-
-| Name | Issue |
+| 名称 | Issue |
 |------|-------|
-| Spring JDBC: simplify usage of NamedParameterJdbcTemplate | [SPR-10256](https://github.com/spring-projects/spring-framework/issues/14889) and [SPR-10257](https://github.com/spring-projects/spring-framework/issues/14890) |
-| Bean Validation / Hibernate Validator: simplify Maven dependencies and backward compatibility |[HV-790](https://hibernate.atlassian.net/browse/HV-790) and [HV-792](https://hibernate.atlassian.net/browse/HV-792) |
-| Spring Data: provide more flexibility when working with JPQL queries | [DATAJPA-292](https://github.com/spring-projects/spring-data-jpa/issues/704) |
+| Spring JDBC: 简化 NamedParameterJdbcTemplate 使用 | [SPR-10256](https://github.com/spring-projects/spring-framework/issues/14889), [SPR-10257](https://github.com/spring-projects/spring-framework/issues/14890) |
+| Bean Validation / Hibernate Validator: 简化 Maven 依赖和兼容性 | [HV-790](https://hibernate.atlassian.net/browse/HV-790), [HV-792](https://hibernate.atlassian.net/browse/HV-792) |
+| Spring Data: 提供更灵活的 JPQL 查询 | [DATAJPA-292](https://github.com/spring-projects/spring-data-jpa/issues/704) |
 
-## Contributing
+## 贡献
 
-The [issue tracker](https://github.com/spring-projects/spring-petclinic/issues) is the preferred channel for bug reports, feature requests and submitting pull requests.
+我们推荐通过 [issue 跟踪器](https://github.com/spring-projects/spring-petclinic/issues) 提交 bug 报告、功能请求和 PR。  
 
-For pull requests, editor preferences are available in the [editor config](.editorconfig) for easy use in common text editors. Read more and download plugins at <https://editorconfig.org>. All commits must include a __Signed-off-by__ trailer at the end of each commit message to indicate that the contributor agrees to the Developer Certificate of Origin.
-For additional details, please refer to the blog post [Hello DCO, Goodbye CLA: Simplifying Contributions to Spring](https://spring.io/blog/2025/01/06/hello-dco-goodbye-cla-simplifying-contributions-to-spring).
+编辑器配置文件在 [.editorconfig](.editorconfig)，可用于常见编辑器，详情见 <https://editorconfig.org>。  
+所有提交必须在提交信息末尾包含 **Signed-off-by**，以表明贡献者同意开发者认证协议（DCO）。更多详情请参考博客：[Hello DCO, Goodbye CLA: Simplifying Contributions to Spring](https://spring.io/blog/2025/01/06/hello-dco-goodbye-cla-simplifying-contributions-to-spring)。
 
-## License
+## 许可证
 
-The Spring PetClinic sample application is released under version 2.0 of the [Apache License](https://www.apache.org/licenses/LICENSE-2.0).
+Spring PetClinic 示例应用基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 发布。
