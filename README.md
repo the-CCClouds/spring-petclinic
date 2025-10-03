@@ -2,7 +2,7 @@
 
 > 本项目基于 [spring-petclinic](https://github.com/spring-projects/spring-petclinic) 搬运，遵循其开源协议（Apache-2.0）。
 
-> 一个经典示例应用，展现了Spring Boot的基础用法。文档和示例齐全，是Spring官方示范系列的一部分。非常适合拿来做模板或快速启动项目
+> 一个经典示例应用，展现了Spring Boot的基础用法。文档和示例齐全，是Spring官方示范系列的一部分。非常适合拿来做模板或快速启动项目。
 
 [![在 Gitpod 中打开](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/spring-projects/spring-petclinic) [![在 GitHub Codespaces 中打开](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=7517918)
 
